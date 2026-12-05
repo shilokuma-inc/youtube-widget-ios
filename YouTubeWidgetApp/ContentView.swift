@@ -9,18 +9,24 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Spacer()
-            VStack {
-                Image(systemName: "globe")
-                    .imageScale(.large)
-                    .foregroundStyle(.tint)
-                Text("Hello, YouTube Widget!")
+        // 大きな文字サイズや横向きでも著作権表示まで届くよう、画面に収まらないときはスクロールできるようにする
+        GeometryReader { proxy in
+            ScrollView {
+                VStack {
+                    Spacer(minLength: 0)
+                    VStack {
+                        Image(systemName: "globe")
+                            .imageScale(.large)
+                            .foregroundStyle(.tint)
+                        Text("Hello, YouTube Widget!")
+                    }
+                    Spacer(minLength: 0)
+                    CopyrightFooter()
+                }
+                .padding()
+                .frame(maxWidth: .infinity, minHeight: proxy.size.height)
             }
-            Spacer()
-            CopyrightFooter()
         }
-        .padding()
     }
 }
 
